@@ -2,6 +2,7 @@ import SwiftUI
 
 struct Browser: View {
     @Environment(TripStore.self) private var store
+    @Environment(\.openWindow) private var openWindow
     @FocusState private var searchFocused: Bool
     @FocusState private var listFocused: Bool
 
@@ -24,6 +25,7 @@ struct Browser: View {
                 }.frame(width: 155)
                 Button { store.reload() } label: { Label("Reload", systemImage: "arrow.clockwise") }
                     .labelStyle(.iconOnly).help("Reload trips (⌘R)")
+                Button { openWindow(id: "destinations") } label: { Label("Destinations", systemImage: "map") }
                 Button { store.sheet = .trip } label: { Label("New Trip", systemImage: "plus") }
                     .disabled(!store.ready)
             }.padding(.horizontal, 14).padding(.vertical, 10).background(.bar)

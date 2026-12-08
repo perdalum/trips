@@ -60,6 +60,11 @@ struct TripsApp: App {
                     Button("Focus Trip List") { store.focusList += 1 }.keyboardShortcut("l")
                 }
             }
+        Window("Destinations", id: "destinations") {
+            DestinationsWindow().id(store.root).environment(store)
+        }
+        .defaultSize(width: 940, height: 640)
+        .defaultLaunchBehavior(.suppressed)
         Settings {
             Form {
                 LabeledContent("Trips folder") {

@@ -8,6 +8,7 @@
 | 4. Consolidate expenses | Place one calculator in the trips root and keep each trip’s CSV in place. Support signed amounts, including decimal commas. | Compare a sample CSV total with an independent sum of its expenses and reimbursements. |
 | 5. Package and verify | Give Trips its own identity, preferences and map icon. Build and sign a local macOS app. | Run tests, check the packaged executable against a sample archive and verify the app signature and icon. |
 | 6. Track travel and accounting | Group the sidebar into Upcoming, Completed and Closed. Keep the end date inclusive and move returned trips to Completed on the next local day. Place Close trip and Reopen trip beside Expenses. | Check a month boundary while the list is open, search and sort across the three sections, and confirm closing and reopening keep the same trip selected. Rescan to verify its saved status. |
+| 7. Map destinations | Open a separate Destinations window with one pin per confirmed city. Link each pin to all its visits and highlight all stops on the selected trip. | Confirm two cities for a multi-stop trip, add a repeat visit, and reopen the archive. Verify two pins, the visit counts, and navigation back to each trip. |
 
 ## Folder names
 
@@ -20,6 +21,14 @@ A smaller end day indicates the following month. The fictional Beacon Workshop u
 Show all three sections expanded initially, with labels, icons and matching counts. Keep trips under Upcoming through their final travel day and label current trips Under way. The Beacon Workshop moves to Completed on 3 May. Derive this transition from the local calendar without writing to the archive.
 
 When accounting is finished, Close trip writes the local closing date to `.trips-closed` in the trip folder. The trip moves to Closed and displays that date. Reopen trip removes the marker and returns a past trip to Completed. Keep the destination section expanded and the trip selected after either action.
+
+## Destination matching
+
+Derive candidate cities from the final comma-separated field of each engagement. Keep stops without a city available for manual assignment. Confirm a city through Apple Maps search or by entering coordinates. Reuse shared matches across trips and allow an individual stop to override its match.
+
+In a synthetic archive, `2031-04-04 -- Map review, Paper Quay` and `2031-04-07,09 -- Site visit, Paper Quay + Field review, Lantern Vale` produce two pins after confirmation. Paper Quay lists two visits and Lantern Vale lists one. Selecting the multi-stop trip highlights both pins.
+
+Save confirmed matches in the root `destinations.json`. Store Apple Place IDs when available. For cities without one, store the user’s search text and a fingerprint of the confirmed result. A later search must match that fingerprint before placing the pin. Store manually entered coordinates directly. Identify stop-specific corrections by trip folder name and zero-based stop index. Merge unrelated edits when saving and report conflicting changes to the same mapping. Test a missing file, an unreadable catalog, repeated visits, and same-named places.
 
 ## Archive decisions
 

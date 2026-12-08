@@ -7,6 +7,7 @@ Trips is a native macOS browser for work travel. Open **Trips.app** and choose t
 | Action | Result |
 | --- | --- |
 | Search, or press ⌘F | Match all search words across dates, events, venues and cities. |
+| Destinations | Open the city map in a separate window. |
 | Select a trip | See its journal, expenses, hotels, receipts and other files. Each section starts with the newest trip first when sorted by trip date. |
 | Return, double-click, or ⌘O | Open the selected trip in Finder. |
 | ⌘J | Open the dated Markdown travel journal in the default editor. |
@@ -44,6 +45,16 @@ A folder starts with the travel dates, followed by a space, two hyphens, another
 The folder-name preview shows exactly what will be created. See the [implementation plan](PLAN.md) for the full naming rules.
 
 Edit `template-travel-journal.md` in the archive root to change future journals. The built-in fallback has Description, Tasks and Journal sections. Available substitutions are `{title}` (full folder name), `{title-yaml}` (quoted for front matter), `{start}`, `{end}` and `{created}`. Existing journals keep their own text.
+
+## Destinations
+
+Open **Destinations** in the Trips toolbar or choose **Window → Destinations**. The map covers the whole archive. Each confirmed city has one pin. Select a pin or city to see its trips, dates and accounting status. **Show trip** selects the visit in the main window. Orange pins mark every confirmed city on the selected trip.
+
+Cities first appear under **Needs location**. Trips uses the text after the last comma in each stop as a suggested city and treats ` + ` as the separator between stops. A stop without a city is listed by its full description. Select an entry, choose **Confirm location…**, then search Apple Maps by city and country or enter latitude and longitude yourself. Check the match and choose **Confirm location** to save it.
+
+For the fictional folders above, confirming **Paper Quay** once covers both the Map review and the Site visit. Confirming **Lantern Vale** adds a second pin. The April 7–9 trip then appears under both pins. If a single visit was to a different place with the same name, open the **…** menu beside that visit and set its location with **Use for all trips** unchecked.
+
+Trips creates `destinations.json` in the selected trips folder on the first confirmation. It stores shared city matches and any individual stop corrections. When the map opens, Trips looks up Apple Maps matches by Place ID when available. For other cities it repeats your saved search and checks that the result matches the place you confirmed. If Apple Maps is unavailable, you can retry in the map window. Manually entered coordinates are stored directly. The file travels with the archive. Use **⌘R** in the main window to pick up external edits.
 
 ## Shared expense calculator
 

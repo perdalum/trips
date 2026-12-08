@@ -4,3 +4,4 @@
 *.app/
 __pycache__/
 /Trips-source.zip
+/destinations.json
