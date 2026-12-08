@@ -1,0 +1,6 @@
+.DS_Store
+.build/
+.swiftpm/
+*.app/
+__pycache__/
+/Trips-source.zip
